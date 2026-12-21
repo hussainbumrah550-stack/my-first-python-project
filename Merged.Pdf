@@ -1,0 +1,28 @@
+# EXERISE 8  ALL FILESS AD IN ONE MERGED FILES IN PYTHON 
+# EPISODE / 76 
+
+# HUM SAB SE PEHLE TERMINALE ME PIP INSTALL PYPDF WO DOWNLOAD HOTA 
+
+
+# PHIR 5 PDF DOWNLOAD KRTE PHR USKO VS ME CODE ME DHALTE PHR UNKA NAME 
+# CHANGE KRKE 1.PDF  2.PDF RAKHTE PHR UN 5 FILE KO EK FILES ME ADD KRTE
+# JISKA NAME  MERGED.PDF HOTA JO  DAY 76 KE PYTHON WALE FOLDER ME SAVE HOGA  
+
+
+import os
+from pypdf import PdfWriter
+
+mix = PdfWriter()
+
+pdd = [file for file in os.listdir("Day-68") if file.endswith(".pdf")]
+pdd.sort()
+print(pdd)
+
+for pd in pdd:
+    mix.append(f"Day-68/{pd}")
+    print(f"{pd} me add hogaye")
+    
+mix.write("Day-68/allone.pdf")
+mix.close()
+
+
